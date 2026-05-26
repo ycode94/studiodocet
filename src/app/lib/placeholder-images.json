@@ -1,0 +1,47 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "gen-med",
+      "description": "General Medicine icon",
+      "imageUrl": "https://picsum.photos/seed/doctor1/200/200",
+      "imageHint": "medical stethoscope"
+    },
+    {
+      "id": "peds",
+      "description": "Pediatrics icon",
+      "imageUrl": "https://picsum.photos/seed/peds/200/200",
+      "imageHint": "child health"
+    },
+    {
+      "id": "gyn",
+      "description": "Gynecology icon",
+      "imageUrl": "https://picsum.photos/seed/gyn/200/200",
+      "imageHint": "womens health"
+    },
+    {
+      "id": "surg",
+      "description": "Surgery icon",
+      "imageUrl": "https://picsum.photos/seed/surg/200/200",
+      "imageHint": "surgeon hospital"
+    },
+    {
+      "id": "derm",
+      "description": "Dermatology icon",
+      "imageUrl": "https://picsum.photos/seed/derm/200/200",
+      "imageHint": "skin care"
+    },
+    {
+      "id": "mental",
+      "description": "Mental Health icon",
+      "imageUrl": "https://picsum.photos/seed/mental/200/200",
+      "imageHint": "mental wellness"
+    },
+    {
+      "id": "doc-1",
+      "description": "Doctor profile image",
+      "imageUrl": "https://picsum.photos/seed/doc1/400/400",
+      "imageHint": "professional doctor"
+    }
+  ]
+}
