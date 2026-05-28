@@ -4,103 +4,75 @@
 import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Stethoscope, Smartphone, Globe } from "lucide-react";
-import PatientHome from "@/components/app/PatientHome";
-import DoctorHome from "@/components/app/DoctorHome";
-import AdminHome from "@/components/app/AdminHome";
+import { 
+  Home as HomeIcon, 
+  LogIn, 
+  FileText, 
+  BookOpen, 
+  User as UserIcon, 
+  MoreHorizontal 
+} from "lucide-react";
 import { useState } from "react";
+import HomeTab from "@/components/app/tabs/HomeTab";
+import LoginTab from "@/components/app/tabs/LoginTab";
+import RecordsTab from "@/components/app/tabs/RecordsTab";
+import BlogTab from "@/components/app/tabs/BlogTab";
+import AccountTab from "@/components/app/tabs/AccountTab";
+import MoreTab from "@/components/app/tabs/MoreTab";
+
+type TabType = "home" | "login" | "records" | "blog" | "account" | "more";
 
 export default function Home() {
-  const { user, login } = useAuth();
-  const { t, language, setLanguage } = useLanguage();
-  const [phone, setPhone] = useState("");
-  const [isOtpSent, setIsOtpSent] = useState(false);
+  const { user } = useAuth();
+  const { t } = useLanguage();
+  const [activeTab, setActiveTab] = useState<TabType>("home");
 
-  if (user) {
-    if (user.role === "patient") return <PatientHome />;
-    if (user.role === "doctor") return <DoctorHome />;
-    if (user.role === "admin") return <AdminHome />;
-  }
+  const renderContent = () => {
+    switch (activeTab) {
+      case "home": return <HomeTab />;
+      case "login": return <LoginTab />;
+      case "records": return <RecordsTab />;
+      case "blog": return <BlogTab />;
+      case "account": return <AccountTab />;
+      case "more": return <MoreTab />;
+      default: return <HomeTab />;
+    }
+  };
+
+  const navItems = [
+    { id: "home", label: t("home"), icon: <HomeIcon className="w-5 h-5" /> },
+    { id: "login", label: t("login"), icon: <LogIn className="w-5 h-5" /> },
+    { id: "records", label: t("records"), icon: <FileText className="w-5 h-5" /> },
+    { id: "blog", label: t("blog"), icon: <BookOpen className="w-5 h-5" /> },
+    { id: "account", label: t("account"), icon: <UserIcon className="w-5 h-5" /> },
+    { id: "more", label: t("more"), icon: <MoreHorizontal className="w-5 h-5" /> },
+  ];
 
   return (
-    <div className="flex flex-col min-h-screen bg-background items-center p-6 space-y-8 pt-12">
-      <div className="text-center space-y-2">
-        <div className="bg-primary p-4 rounded-3xl inline-block shadow-lg">
-          <Stethoscope className="w-12 h-12 text-primary-foreground" />
-        </div>
-        <h1 className="text-4xl font-bold text-primary tracking-tight">DocEt</h1>
-        <p className="text-muted-foreground font-medium">{t("welcome")}</p>
-      </div>
+    <div className="flex flex-col min-h-screen bg-background pb-24">
+      <main className="flex-1 w-full max-w-md mx-auto">
+        {renderContent()}
+      </main>
 
-      <Card className="w-full max-w-sm shadow-xl rounded-[2rem] border-none">
-        <CardContent className="p-8 space-y-6">
-          <div className="flex justify-center gap-2 mb-4">
-            <Button 
-              variant={language === "am" ? "default" : "outline"} 
-              size="sm" 
-              onClick={() => setLanguage("am")}
-              className="rounded-full px-6"
-            >
-              አማርኛ
-            </Button>
-            <Button 
-              variant={language === "en" ? "default" : "outline"} 
-              size="sm" 
-              onClick={() => setLanguage("en")}
-              className="rounded-full px-6"
-            >
-              English
-            </Button>
-          </div>
-
-          {!isOtpSent ? (
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <label className="text-sm font-semibold ml-1">{t("phone")}</label>
-                <div className="relative">
-                  <Smartphone className="absolute left-3 top-3 w-4 h-4 text-muted-foreground" />
-                  <Input 
-                    placeholder="+251 ..." 
-                    className="pl-10 h-12 rounded-2xl"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                  />
-                </div>
-              </div>
-              <Button 
-                className="w-full h-12 rounded-2xl text-lg font-bold shadow-md hover:shadow-lg transition-all"
-                onClick={() => setIsOtpSent(true)}
-              >
-                {t("login")}
-              </Button>
-            </div>
-          ) : (
-            <div className="space-y-4 animate-in slide-in-from-bottom-2">
-              <div className="space-y-2">
-                <label className="text-sm font-semibold ml-1">{t("otp_code")}</label>
-                <Input placeholder="----" className="text-center text-2xl tracking-[1rem] h-12 rounded-2xl" maxLength={4} />
-              </div>
-              <div className="grid grid-cols-2 gap-4">
-                <Button variant="outline" className="w-full h-12 rounded-2xl font-bold" onClick={() => login("patient")}>
-                  Patient
-                </Button>
-                <Button className="w-full h-12 rounded-2xl font-bold" onClick={() => login("doctor")}>
-                  Doctor
-                </Button>
-              </div>
-              <Button variant="link" className="w-full" onClick={() => setIsOtpSent(false)}>
-                Change Number
-              </Button>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-
-      <div className="mt-auto text-sm text-muted-foreground opacity-60 pb-4">
-        DocEt © 2025 Ethiopia
-      </div>
+      <nav className="fixed bottom-0 left-0 right-0 h-20 bg-white border-t flex items-center justify-around px-2 rounded-t-[2.5rem] shadow-[0_-5px_25px_rgba(0,0,0,0.05)] z-50">
+        {navItems.map((item) => (
+          <Button
+            key={item.id}
+            variant="ghost"
+            onClick={() => setActiveTab(item.id as TabType)}
+            className={`flex flex-col h-auto py-2 px-1 rounded-2xl transition-all duration-300 min-w-[60px] ${
+              activeTab === item.id 
+                ? "text-primary bg-primary/10 scale-110" 
+                : "text-muted-foreground opacity-60"
+            }`}
+          >
+            {item.icon}
+            <span className="text-[10px] font-bold mt-1 tracking-tight">
+              {item.label}
+            </span>
+          </Button>
+        ))}
+      </nav>
     </div>
   );
 }
